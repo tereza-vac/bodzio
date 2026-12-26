@@ -1,0 +1,15 @@
+node_modules
+dist
+dist-ssr
+*.local
+.DS_Store
+_starter_extract
+node_modules/.tmp
+
+# Local originals; canonical copies live in public/
+/a-gentlemans-agreement.mp3
+/unanimously-nothing.mp3
+/the-long-way-home.mp3
+/a-gentlemans-agreement-lyrics.txt
+/unanimously-nothing-lyrics.txt
+/the-long-way-home-lyrics.txt
