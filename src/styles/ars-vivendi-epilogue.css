@@ -1,0 +1,445 @@
+/* Scoped final polish only. These components do not modify Tube, Ministry, gift, or tabs. */
+.av-finale-hero,
+.av-finale-road,
+.av-finale-letter,
+.av-finale-footer {
+  --af-cream: #f3ecdb;
+  --af-muted: #c6c5b6;
+  --af-brass: #c4aa79;
+  --af-green: #1c2921;
+  --af-dark: #151a16;
+  --af-paper: #eee8d8;
+  --af-ink: #262c21;
+  box-sizing: border-box;
+}
+.av-finale-hero *,
+.av-finale-road *,
+.av-finale-letter *,
+.av-finale-footer * {
+  box-sizing: border-box;
+}
+.av-finale-hero p,
+.av-finale-road p,
+.av-finale-road figure,
+.av-finale-road blockquote,
+.av-finale-letter p,
+.av-finale-footer p {
+  margin: 0;
+}
+
+.av-finale-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  min-height: min(760px, calc(100svh - 70px));
+  min-height: clamp(480px, 83svh, 800px);
+  overflow: hidden;
+  background: var(--af-dark);
+  color: var(--af-cream);
+  scroll-margin-top: calc(var(--header-h) + 8px);
+}
+.av-finale-hero__picture,
+.av-finale-hero__shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.av-finale-hero__picture {
+  overflow: hidden;
+}
+.av-finale-hero__picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 65%;
+  animation: af-still-camera 18s cubic-bezier(0.15, 0.55, 0.3, 1) both;
+}
+.av-finale-hero__shade {
+  background:
+    linear-gradient(90deg, rgba(13, 17, 13, 0.44) 0%, rgba(13, 17, 13, 0) 69%),
+    linear-gradient(0deg, #101510f0 0%, #10151060 43%, #10151012 78%);
+}
+.av-finale-hero__content {
+  width: min(100%, 1320px);
+  margin-inline: auto;
+  padding: clamp(24px, 6.4vw, 85px) clamp(22px, 6.5vw, 110px);
+  color: var(--af-cream);
+  text-shadow: 0 2px 18px #0008;
+}
+.av-finale-hero__edition {
+  font: 500 12px/1.35 system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #e4d7b8;
+}
+.av-finale-hero h1 {
+  font: 400 clamp(50px, 7vw, 106px) / 0.98 Georgia, serif;
+  color: var(--af-cream);
+  letter-spacing: 0.025em;
+  margin: 13px 0 15px;
+  max-width: 100%;
+}
+.av-finale-hero h1 span {
+  white-space: nowrap;
+}
+.av-finale-hero__subtitle {
+  font: italic clamp(19px, 2.4vw, 30px) / 1.3 Georgia, serif;
+  color: var(--af-cream);
+}
+.av-finale-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 23px;
+  min-height: 48px;
+  max-width: 100%;
+  text-decoration: none;
+  padding: 11px 18px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  cursor: pointer;
+  font: 600 14px/1.35 system-ui, sans-serif;
+  text-shadow: none;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+.av-finale-action--light {
+  background: #151b1640;
+  color: var(--af-cream);
+}
+.av-finale-action--light:hover {
+  background: var(--af-cream);
+  color: #182219;
+}
+.av-finale-action--dark {
+  background: #344c37;
+  border-color: #344c37;
+  color: #fcf4e2;
+}
+.av-finale-action--dark:hover {
+  background: #203b29;
+}
+.av-finale-action:focus-visible,
+.av-finale-text-link:focus-visible {
+  outline: 2px solid #d5ab63;
+  outline-offset: 4px;
+}
+.av-finale-hero .av-finale-action {
+  margin-top: 27px;
+}
+.av-finale-hero__understatement {
+  margin-top: 19px !important;
+  color: #dfd7c6;
+  font: 400 12px/1.4 system-ui, sans-serif;
+  max-width: 400px;
+}
+
+.av-finale-road {
+  background: var(--af-green);
+  color: var(--af-cream);
+  padding: clamp(35px, 6vw, 82px) clamp(18px, 5vw, 72px);
+  max-width: none;
+  scroll-margin-top: calc(var(--header-h) + 8px);
+}
+.av-finale-section-title {
+  color: inherit;
+  font: 400 clamp(32px, 4vw, 52px) / 1.05 Georgia, serif;
+  letter-spacing: -0.025em;
+  margin: 0 0 22px;
+}
+.av-finale-road > .av-finale-section-title {
+  max-width: 1260px;
+  margin-inline: auto;
+}
+.av-finale-road__scene {
+  position: relative;
+  isolation: isolate;
+  max-width: 1260px;
+  margin-inline: auto !important;
+  overflow: hidden;
+  border: 1px solid #bbab8040;
+  border-radius: 4px;
+  background: #141f17;
+}
+.av-finale-road__scene > img,
+.av-finale-road__scene > video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #141f17;
+}
+.av-finale-road__motto {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: min(57%, 680px);
+  padding: clamp(16px, 4vw, 48px);
+  background: linear-gradient(0deg, #111a13ef 0%, #111a1388 72%, transparent 100%);
+  border-radius: 3px 0 0 0;
+  color: var(--af-cream);
+  text-shadow: 0 2px 8px #0008;
+  text-align: right;
+}
+.av-finale-road__motto > span:first-child {
+  display: block;
+  font: italic clamp(22px, 3vw, 44px) / 1.12 Georgia, serif;
+}
+.av-finale-road__translation {
+  display: block;
+  font: 400 14px/1.55 system-ui, sans-serif;
+  color: var(--af-muted);
+  margin-top: 9px !important;
+}
+.av-finale-road__motto--below {
+  position: static;
+  width: 100%;
+  background: #28392c;
+  padding: 17px 15px;
+  text-align: left;
+  text-shadow: none;
+}
+.av-finale-road__arrival {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: clamp(18px, 6vw, 65px);
+  max-width: 1000px;
+  margin: clamp(25px, 5vw, 58px) auto 0;
+}
+.av-finale-road__arrival > img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 1px solid #beab784d;
+  border-radius: 4px;
+}
+.av-finale-road__arrival-copy blockquote {
+  margin: 0;
+}
+.av-finale-road__arrival-copy blockquote > p:first-child {
+  font: italic clamp(24px, 3.8vw, 40px) / 1.1 Georgia, serif;
+}
+.av-finale-road__arrival-copy cite {
+  display: block;
+  font: normal 11px/1.4 system-ui, sans-serif;
+  color: #c8b78f;
+  margin-top: 6px;
+}
+.av-finale-road__aside {
+  margin-top: 20px !important;
+  color: var(--af-cream);
+  font: 400 15px/1.5 system-ui, sans-serif;
+}
+.av-finale-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #d5bc8d;
+  background: none;
+  border: none;
+  padding: 0;
+  min-height: 44px;
+  cursor: pointer;
+  font: 600 14px/1.3 system-ui, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.av-finale-text-link:hover {
+  color: #fcf0d7;
+}
+.av-finale-road__arrival .av-finale-text-link {
+  margin-top: 10px;
+}
+
+.av-finale-letter {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(22px, 5vw, 65px);
+  padding: clamp(35px, 7vw, 95px) clamp(18px, 6.5vw, 95px);
+  background: #ebe5d5;
+  color: var(--af-ink);
+  scroll-margin-top: calc(var(--header-h) + 8px);
+}
+.av-finale-letter__art {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border: 1px solid #a48f68;
+  box-shadow: 0 13px 28px #44342224;
+  border-radius: 4px;
+  background: #243126;
+}
+.av-finale-letter__art > img {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.av-finale-letter__open-art {
+  opacity: 0;
+  transition: opacity 0.55s ease;
+}
+.av-finale-letter__art.is-open .av-finale-letter__open-art {
+  opacity: 1;
+}
+.av-finale-letter__body {
+  min-width: 0;
+}
+.av-finale-letter__body .av-finale-section-title {
+  margin-bottom: 15px;
+}
+.av-finale-letter__closed > p {
+  font: italic 20px/1.5 Georgia, serif;
+  color: #4e5143;
+  margin-bottom: 19px;
+}
+.av-finale-letter__note {
+  position: relative;
+  padding: clamp(19px, 3vw, 34px);
+  border: 1px solid #b7a688;
+  background: #f7f1e4;
+  box-shadow:
+    4px 5px 0 #b9b29d60,
+    0 10px 24px #4e443318;
+  animation: af-unfold 550ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.av-finale-letter__note:focus {
+  outline: none;
+}
+.av-finale-letter__note p {
+  color: var(--af-ink);
+  font: 400 clamp(18px, 2.2vw, 24px) / 1.48 Georgia, serif;
+}
+.av-finale-letter__note p + p {
+  margin-top: 14px;
+}
+.av-finale-letter__note .av-finale-letter__afterword {
+  font: italic 13px/1.5 system-ui, sans-serif;
+  color: #635e50;
+  border-top: 1px solid #b8ab90;
+  margin-top: 22px;
+  padding-top: 16px;
+}
+.av-finale-footer {
+  background: var(--af-dark);
+  color: #c5c6b7;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px clamp(18px, 6.5vw, 95px);
+  gap: 8px 26px;
+  border-top: 1px solid #d1bd8b28;
+  font: 400 13px/1.55 system-ui, sans-serif;
+}
+.av-finale-footer .av-finale-text-link {
+  font-size: 13px;
+}
+@keyframes af-still-camera {
+  from {
+    transform: scale(1.025);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes af-unfold {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .av-finale-hero {
+    min-height: clamp(570px, 84svh, 780px);
+  }
+  .av-finale-hero__picture img {
+    object-position: center center;
+  }
+  .av-finale-hero__shade {
+    background: linear-gradient(0deg, #111611f5 0%, #11161185 36%, #1116110a 70%);
+  }
+  .av-finale-hero__content {
+    padding: 24px 23px 34px;
+  }
+  .av-finale-hero h1 {
+    font-size: clamp(44px, 11vw, 66px);
+    line-height: 0.97;
+    margin: 13px 0;
+  }
+  .av-finale-hero h1 span {
+    display: block;
+  }
+  .av-finale-hero__subtitle {
+    font-size: 21px;
+  }
+  .av-finale-hero .av-finale-action {
+    margin-top: 21px;
+  }
+  .av-finale-hero__understatement {
+    font-size: 11px;
+    margin-top: 14px !important;
+  }
+  .av-finale-road__motto {
+    position: static;
+    width: 100%;
+    background: #28392c;
+    padding: 17px 15px;
+    text-align: left;
+    text-shadow: none;
+  }
+  .av-finale-road__motto > span:first-child {
+    font-size: 26px;
+  }
+  .av-finale-road__translation {
+    font-size: 13px;
+  }
+  .av-finale-road__arrival {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+  .av-finale-road__arrival-copy blockquote > p:first-child {
+    font-size: 28px;
+  }
+  .av-finale-road__aside {
+    margin-top: 16px !important;
+  }
+  .av-finale-letter {
+    grid-template-columns: 1fr;
+    gap: 23px;
+  }
+  .av-finale-letter__note p {
+    font-size: 19px;
+  }
+  .av-finale-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    padding-block: 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .av-finale-hero__picture img,
+  .av-finale-letter__note {
+    animation: none !important;
+  }
+  .av-finale-action,
+  .av-finale-letter__open-art {
+    transition: none;
+  }
+}

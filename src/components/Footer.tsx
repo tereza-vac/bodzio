@@ -1,13 +1,17 @@
-import { collection } from '../content/collection'
+import { epilogueCopy } from '../content/epilogue'
+import { giftCopy } from '../content/gift'
 
-export function Footer() {
+type FooterProps = {
+  onReopenGift: () => void
+}
+
+export function Footer({ onReopenGift }: FooterProps) {
   return (
-    <footer className="footer">
-      <div className="wrap">
-        <p>{collection.footer.rights}</p>
-        <p>{collection.footer.madeWith}</p>
-        <p>{collection.footer.audience}</p>
-      </div>
+    <footer className="av-finale-footer">
+      <p>{epilogueCopy.footer}</p>
+      <button className="av-finale-text-link" type="button" onClick={onReopenGift}>
+        {giftCopy.reopen} <span aria-hidden="true">↗</span>
+      </button>
     </footer>
   )
 }

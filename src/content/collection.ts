@@ -16,6 +16,7 @@ export type CollectionContent = {
   heroCta: string
   record: {
     heading: string
+    album: string
     intro: string
     coverFile: string
     coverAlt: string
@@ -44,9 +45,8 @@ export type CollectionContent = {
   finePrint: {
     heading: string
     /**
-     * Author-supplied personal note. Leave `supplied` false until the real
-     * note is written. A UI reveal is not privacy — keep intimate text out
-     * of any public host unless the author explicitly decides otherwise.
+     * Author-supplied personal note. A UI reveal is not privacy — the text
+     * is public on this site.
      */
     personalNote: {
       supplied: boolean
@@ -67,16 +67,19 @@ export const collection: CollectionContent = {
   edition: 'Christmas edition · MMXXVI',
   credit: 'Artificial intelligence. Genuine intentions. Questionable use of resources.',
   nav: [
-    { href: '#record', label: 'Record' },
+    { href: '#reel-life', label: 'BodzioTube' },
+    { href: '#doomgram', label: 'Doomgram' },
+    { href: '#slopify', label: 'Slopify' },
     { href: '#ministry', label: 'Ministry' },
     { href: '#road', label: 'The Road' },
   ],
-  heroCta: 'Explore the collection',
+  heroCta: 'Enter BodzioTube',
   record: {
-    heading: 'The Record',
+    heading: 'Slopify',
+    album: 'The Bodzio Collection',
     intro: 'Three original recordings. No musicians were inconvenienced during production.',
-    coverFile: 'record.png',
-    coverAlt: 'Album artwork: a coastal road, cypress trees and a vintage car.',
+    coverFile: 'bodzio/record-cover.webp',
+    coverAlt: 'Private pressing artwork: a coastal road, cypress trees and a vintage car.',
     tracks: [
       {
         id: 'gentlemans-agreement',
@@ -124,10 +127,11 @@ export const collection: CollectionContent = {
   finePrint: {
     heading: 'The Fine Print',
     personalNote: {
-      supplied: false,
+      supplied: true,
       paragraphs: [
-        'Some things cannot be automated.',
-        'Personal note to be added by the author.',
+        'Ze všech životů, které jsem ti tady mohla vymyslet, mám nejradši ten skutečný.',
+        'A hlavně tu část, které můžu být součástí.',
+        'Veselé Vánoce, Bodzio.',
       ],
     },
   },

@@ -9,16 +9,29 @@ const publicDir = path.join(rootDir, 'public')
 const virtualId = 'virtual:public-manifest'
 const resolvedVirtualId = `\0${virtualId}`
 
-function listPublicFiles(folder: string): string[] {
-  const dir = path.join(publicDir, folder)
+function listPublicFiles(folder: string, prefix = ''): string[] {
+  const dir = path.join(publicDir, folder, prefix)
   if (!fs.existsSync(dir)) {
     return []
   }
 
-  return fs
-    .readdirSync(dir)
-    .filter((name) => !name.startsWith('.'))
-    .sort()
+  const entries = fs.readdirSync(dir, { withFileTypes: true })
+  const files: string[] = []
+
+  for (const entry of entries) {
+    if (entry.name.startsWith('.')) {
+      continue
+    }
+
+    const relative = prefix ? `${prefix}/${entry.name}` : entry.name
+    if (entry.isDirectory()) {
+      files.push(...listPublicFiles(folder, relative))
+    } else {
+      files.push(relative.replaceAll('\\', '/'))
+    }
+  }
+
+  return files.sort()
 }
 
 function publicManifestPlugin(): Plugin {

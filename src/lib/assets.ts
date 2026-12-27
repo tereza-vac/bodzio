@@ -12,6 +12,10 @@ export function getImageUrl(filename: string): string | null {
   return hasFile(manifest.images, filename) ? publicUrl('assets', filename) : null
 }
 
+export function getAssetUrl(filename: string): string | null {
+  return getImageUrl(filename)
+}
+
 export function getMediaUrl(filename: string): string | null {
   return hasFile(manifest.media, filename) ? publicUrl('media', filename) : null
 }

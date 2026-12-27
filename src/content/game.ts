@@ -12,7 +12,11 @@ export type GameChoice = {
 export type GameTurn = {
   id: string
   title: string
+  chapter: string
   brief: string
+  imageFile: string
+  imageAlt: string
+  point: readonly [number, number]
   choices: readonly [GameChoice, GameChoice, GameChoice]
 }
 
@@ -38,6 +42,10 @@ export const gameTurns: readonly GameTurn[] = [
   {
     id: 'economy',
     title: 'The Ministry of Economy',
+    chapter: 'Economy',
+    imageFile: 'bodzio/ministry/01-economy.webp',
+    imageAlt: 'Coins, scales and expenditure papers on a cabinet table',
+    point: [16, 38],
     brief:
       'The Ministry has requested two million pounds to investigate why government expenditure is so high.',
     choices: [
@@ -65,6 +73,10 @@ export const gameTurns: readonly GameTurn[] = [
   {
     id: 'history',
     title: 'The Historical Commission',
+    chapter: 'Borders',
+    imageFile: 'bodzio/ministry/02-borders.webp',
+    imageAlt: 'Two officials disputing a boundary on an antique atlas',
+    point: [50, 18],
     brief:
       'A new border has been proposed. Both sides insist it is historically correct, although they cite different centuries.',
     choices: [
@@ -91,6 +103,10 @@ export const gameTurns: readonly GameTurn[] = [
   {
     id: 'ai',
     title: 'The National AI Strategy',
+    chapter: 'AI Strategy',
+    imageFile: 'bodzio/ministry/03-ai.webp',
+    imageAlt: 'A modern computer surrounded by an enormous stack of paper files',
+    point: [50, 46],
     brief:
       'The new intelligent system has recommended replacing all unnecessary procedures. Its own procurement process runs to 740 pages.',
     choices: [
@@ -117,6 +133,10 @@ export const gameTurns: readonly GameTurn[] = [
   {
     id: 'reception',
     title: 'The Diplomatic Reception',
+    chapter: 'Diplomacy',
+    imageFile: 'bodzio/ministry/04-diplomacy.webp',
+    imageAlt: 'Cognac served at a formal state reception',
+    point: [85, 39],
     brief:
       'The protocol office asks whether a distinguished guest should be served VSOP or XO. An emergency position paper is ready.',
     choices: [
@@ -143,6 +163,10 @@ export const gameTurns: readonly GameTurn[] = [
   {
     id: 'final',
     title: 'The Final Turn',
+    chapter: 'Adjournment',
+    imageFile: 'bodzio/ministry/05-adjournment.webp',
+    imageAlt: 'An empty meeting table and open door in warm evening light',
+    point: [76, 75],
     brief:
       'The country is still here. The cabinet wishes to schedule an extraordinary meeting on the proper use of the remaining evening.',
     choices: [
@@ -187,6 +211,8 @@ export const gameEndings: readonly GameEnding[] = [
 ]
 
 export const FINAL_LINE = 'The Cabinet stands adjourned.'
+export const FINAL_THOUGHT =
+  'The art of government is knowing what to control. The art of living is knowing what not to.'
 
 export function resolveEnding(stats: Record<StatKey, number>): GameEnding {
   const order: StatKey[] = ['sanity', 'credibility', 'treasury']
