@@ -23,6 +23,9 @@ Vite `base` is `./`, so a later GitHub Pages project subpath can serve the same 
 
 | File | Purpose |
 | --- | --- |
+| `public/favicon.ico` | Browser tab icon |
+| `public/favicon.png` | 32×32 PNG favicon |
+| `public/apple-touch-icon.png` | Home-screen icon |
 | `public/assets/hero.png` | Hero landscape |
 | `public/assets/record.png` | Album cover |
 | `public/assets/ministry.png` | Cabinet room for the game introduction |
